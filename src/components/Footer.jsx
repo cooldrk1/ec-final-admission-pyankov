@@ -8,16 +8,23 @@ export default function Footer() {
         <div>
           <p className="footer__title">Инженерный колледж</p>
           <p>{contacts.address}</p>
-          <p>{contacts.hours}</p>
+          {contacts.hours && <p>{contacts.hours}</p>}
         </div>
         <div>
           <p className="footer__title">Связаться</p>
           <p>
             <a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a>
           </p>
-          <p>
-            <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
-          </p>
+          {contacts.admissionPhones.map((p) => (
+            <p key={p}>
+              <a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>
+            </p>
+          ))}
+          {contacts.email && (
+            <p>
+              <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+            </p>
+          )}
         </div>
         <div>
           <p className="footer__title">Страницы</p>
@@ -26,7 +33,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="container footer__note">
-        Учебный проект. Часть данных — заглушки (TODO), актуальную информацию уточняйте в приёмной комиссии.
+        Учебный проект. Данные взяты с college.edu.kg, часть информации ещё уточняется (TODO).
       </p>
     </footer>
   )

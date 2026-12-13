@@ -1,8 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import PageHead from '../components/PageHead.jsx'
-import { programs } from '../data/programs.js'
-import { pricePerYear, currency } from '../data/tuition.js'
-import { formatPrice } from '../utils.js'
+import { programs, common } from '../data/programs.js'
 
 export default function ProgramDetail() {
   const { id } = useParams()
@@ -22,30 +20,47 @@ export default function ProgramDetail() {
 
   return (
     <>
-      <PageHead title={program.title} lead={program.short} />
+      <PageHead title={program.title} lead={program.short} tint={program.tint} ink={program.ink} />
       <section className="section">
         <div className="container detail">
           <div>
             <p>{program.description}</p>
+
             <h2 className="section__title">Чему научитесь</h2>
-            <ul className="list">
-              {program.skills.map((s) => (
-                <li key={s}>{s}</li>
+            <ul className="highlights">
+              {program.highlights.map((h) => (
+                <li key={h.title}>
+                  <strong>{h.title}.</strong> {h.text}
+                </li>
               ))}
             </ul>
+
+            <h2 className="section__title">Учебный план</h2>
+            <div className="curriculum">
+              {program.curriculum.map((sem) => (
+                <div key={sem.name} className="curriculum__sem" style={{ borderTopColor: program.color }}>
+                  <p className="curriculum__name">{sem.name}: {sem.title}</p>
+                  <ul>
+                    {sem.subjects.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
             <h2 className="section__title">Кем можно работать</h2>
-            <ul className="list">
+            <ul className="tags">
               {program.careers.map((c) => (
-                <li key={c}>{c}</li>
+                <li key={c} className="tag" style={{ background: program.tint, color: program.ink }}>{c}</li>
               ))}
             </ul>
           </div>
-          <aside className="detail__aside">
-            <p className="detail__row"><span>Срок обучения</span>{program.duration}</p>
-            <p className="detail__row">
-              <span>Стоимость в год</span>
-              {formatPrice(pricePerYear[program.id])} {currency}
-            </p>
+          <aside className="detail__aside" style={{ borderColor: program.color }}>
+            <p className="detail__row"><span>Срок обучения</span>{common.duration}</p>
+            <p className="detail__row"><span>Практика</span>{common.practice} программы</p>
+            <p className="detail__row"><span>Формат</span>{common.format}</p>
+            <p className="detail__row"><span>Диплом</span>{common.diploma}</p>
             <Link to={`/apply?program=${program.id}`} className="btn">
               Подать заявку на это направление
             </Link>

@@ -35,9 +35,12 @@ export default function Faq() {
           <div>
             <h2 className="section__title">Контакты</h2>
             <p>{contacts.address}</p>
-            <p>{contacts.hours}</p>
+            {contacts.hours && <p>{contacts.hours}</p>}
             <p><a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></p>
-            <p><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+            {contacts.admissionPhones.map((p) => (
+              <p key={p}><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></p>
+            ))}
+            {contacts.email && <p><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>}
 
             <h2 className="section__title">Задать вопрос</h2>
             {sent ? (

@@ -3,7 +3,7 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import Countdown from '../components/Countdown.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import { admission, events } from '../data/deadlines.js'
-import { programs } from '../data/programs.js'
+import { programs, common } from '../data/programs.js'
 import { steps } from '../data/documents.js'
 import { formatDate } from '../utils.js'
 
@@ -40,16 +40,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="facts">
+        <div className="container facts__row">
+          <p><strong>{admission.seats}</strong> мест</p>
+          <p><strong>{common.duration}</strong> обучения</p>
+          <p><strong>{common.practice}</strong> практики</p>
+          <p>Старт <strong>{formatDate(admission.startDate)}</strong></p>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <h2 className="section__title">Направления</h2>
           <div className="grid">
-            {programs.slice(0, 3).map((p) => (
+            {programs.map((p) => (
               <ProgramCard key={p.id} program={p} />
             ))}
           </div>
           <p className="section__more">
-            <Link to="/programs" className="card__link">Все пять направлений</Link>
+            <Link to="/programs" className="btn btn--ghost">Сравнить направления</Link>
           </p>
         </div>
       </section>
