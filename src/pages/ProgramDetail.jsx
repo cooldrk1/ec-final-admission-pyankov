@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import PageHead from '../components/PageHead.jsx'
 import { programs, common } from '../data/programs.js'
+import { tasks } from '../data/tasks.js'
+import MiniTask from '../components/MiniTask.jsx'
 
 export default function ProgramDetail() {
   const { id } = useParams()
@@ -34,6 +36,19 @@ export default function ProgramDetail() {
                 </li>
               ))}
             </ul>
+
+            {tasks[program.id] && (
+              <>
+                <h2 className="section__title">Попробуйте сами</h2>
+                <MiniTask
+                  key={program.id}
+                  task={tasks[program.id]}
+                  color={program.color}
+                  tint={program.tint}
+                  ink={program.ink}
+                />
+              </>
+            )}
 
             <h2 className="section__title">Учебный план</h2>
             <div className="curriculum">

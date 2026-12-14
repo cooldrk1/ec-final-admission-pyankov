@@ -214,3 +214,17 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .curriculum__sem ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tags .tag { font-size: 0.95rem; padding: 0.3rem 0.9rem; }
+
+/* Мини-задача на странице направления */
+.task { margin: 1.2rem 0 0; padding: 1.4rem 1.5rem; border: 2px solid var(--ink); border-radius: var(--r); background: #fff; }
+.task__title { margin-bottom: 0.4rem; }
+.task__question { font-weight: 600; margin-bottom: 0.6rem; }
+.task__code { margin: 0.8rem 0 0; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper); border-radius: 14px; overflow-x: auto; font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+.task__options { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.task__option { width: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 0.7rem 1rem; transition: transform 0.15s; }
+.task__option:hover { transform: translateY(-1px); }
+.task__option--mono { font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace; font-size: 0.92rem; overflow-wrap: anywhere; }
+.task__option.is-picked { outline: 4px solid var(--ink); outline-offset: 2px; }
+.task__result { margin-top: 1rem; min-height: 1.5rem; }
+.task__result p { margin-bottom: 0.6rem; }
+.task__note { margin: 0.8rem 0 0; font-size: 0.9rem; opacity: 0.85; }
