@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge.jsx'
 import Countdown from '../components/Countdown.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
+import LaptopPromo from '../components/LaptopPromo.jsx'
 import { admission, events } from '../data/deadlines.js'
 import { programs, common } from '../data/programs.js'
 import { steps } from '../data/documents.js'
@@ -62,6 +63,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <LaptopPromo />
 
       <section className="section section--tint">
         <div className="container">
