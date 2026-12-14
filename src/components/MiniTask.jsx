@@ -1,13 +1,15 @@
 import { useState } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 // props: task — задача из data/tasks.js; color, tint, ink — цвета направления
 export default function MiniTask({ task, color, tint, ink }) {
+  const { t } = useLang()
   const [picked, setPicked] = useState(null)
   const answered = picked !== null
   const correct = picked === task.answer
 
   return (
-    <div className="task" style={{ borderColor: color, background: tint, color: ink }}>
+    <div className="task" style={{ '--accent': color, '--tint': tint, '--tint-ink': ink }}>
       <h3 className="task__title">{task.title}</h3>
       <p className="task__question">{task.question}</p>
       {task.code && (
@@ -37,21 +39,21 @@ export default function MiniTask({ task, color, tint, ink }) {
       <div className="task__result" role="status">
         {answered && correct && (
           <p>
-            <strong>Верно!</strong> {task.explain}
+            <strong>{t('task.right')}</strong> {task.explain}
           </p>
         )}
         {answered && !correct && (
           <>
             <p>
-              <strong>Пока нет.</strong> Попробуйте другой вариант.
+              <strong>{t('task.wrong')}</strong> {t('task.tryAgain')}
             </p>
             <button type="button" className="btn btn--ghost btn--small" onClick={() => setPicked(task.answer)}>
-              Показать ответ
+              {t('task.show')}
             </button>
           </>
         )}
       </div>
-      <p className="task__note">Это знакомство с направлением, а не вступительный экзамен.</p>
+      <p className="task__note">{t('task.note')}</p>
     </div>
   )
 }

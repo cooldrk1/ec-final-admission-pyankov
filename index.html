@@ -11,6 +11,16 @@
       rel="stylesheet"
     />
     <title>Приём в Инженерный колледж</title>
+    <script>
+      // Тему выбираем до отрисовки страницы: сохранённый выбор, иначе настройка системы
+      try {
+        var theme = localStorage.getItem('ec-theme')
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

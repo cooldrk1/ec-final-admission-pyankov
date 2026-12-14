@@ -1,6 +1,6 @@
 /* Блок с 3D-ноутбуком на главной */
 .laptop-promo.section { padding-top: 0; }
-.laptop-promo__grid { display: grid; gap: 1rem; align-items: center; padding: 1rem 1.5rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 28px; }
+.laptop-promo__grid { display: grid; gap: 1rem; align-items: center; padding: 1rem 1.5rem; background: var(--surface); border: 2px solid var(--ink); border-radius: 28px; }
 .laptop-promo__stage { height: 280px; background: radial-gradient(circle 128px at 50% 54%, var(--marker) 99%, transparent 100%); }
 .laptop-promo__text h2 { margin-bottom: 0.5rem; }
 .laptop-promo__note { color: var(--ink-soft); margin-bottom: 1.25rem; }
