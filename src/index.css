@@ -208,7 +208,10 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .bigprice { font: 700 clamp(2rem, 6vw, 3rem) var(--font-head); margin: 0.5rem 0 1rem; }
 .highlights { padding-left: 1.2rem; }
 .highlights li { margin-bottom: 0.5rem; }
-.curriculum { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.detail + .section__title { margin-top: 2.5rem; }
+.curriculum { display: grid; gap: 0.9rem; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .curriculum { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .curriculum { grid-template-columns: repeat(4, 1fr); } }
 .curriculum__sem { background: #fff; border-radius: 16px; border-top: 6px solid var(--marker); padding: 1rem 1.2rem; }
 .curriculum__name { font-weight: 600; margin-bottom: 0.4rem; }
 .curriculum__sem ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); }

@@ -24,7 +24,8 @@ export default function ProgramDetail() {
     <>
       <PageHead title={program.title} lead={program.short} tint={program.tint} ink={program.ink} />
       <section className="section">
-        <div className="container detail">
+        <div className="container">
+          <div className="detail">
           <div>
             <p>{program.description}</p>
 
@@ -50,26 +51,6 @@ export default function ProgramDetail() {
               </>
             )}
 
-            <h2 className="section__title">Учебный план</h2>
-            <div className="curriculum">
-              {program.curriculum.map((sem) => (
-                <div key={sem.name} className="curriculum__sem" style={{ borderTopColor: program.color }}>
-                  <p className="curriculum__name">{sem.name}: {sem.title}</p>
-                  <ul>
-                    {sem.subjects.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <h2 className="section__title">Кем можно работать</h2>
-            <ul className="tags">
-              {program.careers.map((c) => (
-                <li key={c} className="tag" style={{ background: program.tint, color: program.ink }}>{c}</li>
-              ))}
-            </ul>
           </div>
           <aside className="detail__aside" style={{ borderColor: program.color }}>
             <p className="detail__row"><span>Срок обучения</span>{common.duration}</p>
@@ -80,6 +61,28 @@ export default function ProgramDetail() {
               Подать заявку на это направление
             </Link>
           </aside>
+          </div>
+
+          <h2 className="section__title">Учебный план</h2>
+          <div className="curriculum">
+            {program.curriculum.map((sem) => (
+              <div key={sem.name} className="curriculum__sem" style={{ borderTopColor: program.color }}>
+                <p className="curriculum__name">{sem.name}: {sem.title}</p>
+                <ul>
+                  {sem.subjects.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="section__title">Кем можно работать</h2>
+          <ul className="tags">
+            {program.careers.map((c) => (
+              <li key={c} className="tag" style={{ background: program.tint, color: program.ink }}>{c}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
