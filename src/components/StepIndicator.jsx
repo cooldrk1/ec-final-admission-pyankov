@@ -1,7 +1,10 @@
+import { useLang } from '../i18n/LanguageContext.jsx'
+
 // props: steps — массив названий, current — номер текущего шага (с 0)
 export default function StepIndicator({ steps, current }) {
+  const { t } = useLang()
   return (
-    <ol className="stepper" aria-label="Шаги заявки">
+    <ol className="stepper" aria-label={t('apply.stepsLabel')}>
       {steps.map((name, i) => (
         <li
           key={name}

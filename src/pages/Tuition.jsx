@@ -1,26 +1,28 @@
 import PageHead from '../components/PageHead.jsx'
-import { initialFee, discounts } from '../data/tuition.js'
+import { initialFee } from '../data/tuition.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { useContent } from '../i18n/content.js'
 import { formatPrice } from '../utils.js'
 
 export default function Tuition() {
+  const { t, lang } = useLang()
+  const { discounts } = useContent()
+
   return (
     <>
-      <PageHead
-        title="Стоимость и скидки"
-        lead="Первоначальный взнос и список скидок. Полную стоимость уточняйте в приёмной комиссии."
-      />
+      <PageHead title={t('tuition.title')} lead={t('tuition.lead')} />
       <section className="section">
         <div className="container two-col">
           <div>
-            <h2 className="section__title">Первоначальный взнос</h2>
+            <h2 className="section__title">{t('tuition.fee')}</h2>
             <p className="bigprice">
-              {formatPrice(initialFee.amount)} {initialFee.currency}
+              {formatPrice(initialFee.amount, lang)} {initialFee.currency}
             </p>
-            <p>Оплата вносится после зачисления, при подписании договора.</p>
+            <p>{t('tuition.feeNote')}</p>
           </div>
           <div>
-            <h2 className="section__title">Скидки</h2>
-            <p>Размер скидки уточняйте в приёмной комиссии.</p>
+            <h2 className="section__title">{t('tuition.discounts')}</h2>
+            <p>{t('tuition.discountsNote')}</p>
             <ul className="datelist">
               {discounts.map((d) => (
                 <li key={d.id} className="datelist__item">

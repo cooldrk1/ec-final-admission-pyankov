@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import PageHead from '../components/PageHead.jsx'
-import { events } from '../data/deadlines.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { useContent } from '../i18n/content.js'
 import { formatDate } from '../utils.js'
 
+// id фильтров не зависят от языка, подписи берём из словаря
 const filters = [
-  { id: 'all', label: 'Все' },
-  { id: 'upcoming', label: 'Будущие' },
-  { id: 'past', label: 'Прошедшие' },
+  { id: 'all', label: 'action.all' },
+  { id: 'upcoming', label: 'calendar.upcoming' },
+  { id: 'past', label: 'calendar.past' },
 ]
 
 export default function Calendar() {
+  const { t, lang } = useLang()
+  const { events } = useContent()
   const [filter, setFilter] = useState('upcoming')
   const now = Date.now()
 
@@ -24,10 +28,10 @@ export default function Calendar() {
 
   return (
     <>
-      <PageHead title="Календарь приёма" lead="Дедлайны, экзамены и дни открытых дверей." />
+      <PageHead title={t('calendar.title')} lead={t('calendar.lead')} />
       <section className="section">
         <div className="container">
-          <div className="chips" role="group" aria-label="Фильтр событий">
+          <div className="chips" role="group" aria-label={t('calendar.filter')}>
             {filters.map((f) => (
               <button
                 key={f.id}
@@ -35,17 +39,17 @@ export default function Calendar() {
                 aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
               >
-                {f.label}
+                {t(f.label)}
               </button>
             ))}
           </div>
           {shown.length === 0 ? (
-            <p>В этой категории пока нет событий.</p>
+            <p>{t('calendar.empty')}</p>
           ) : (
             <ul className="datelist">
               {shown.map((e) => (
                 <li key={e.id} className="datelist__item">
-                  <span className="datelist__date">{formatDate(e.date)}</span>
+                  <span className="datelist__date">{formatDate(e.date, lang)}</span>
                   <span>{e.title}</span>
                   <span className="tag">{e.type}</span>
                 </li>

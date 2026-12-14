@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { documents } from '../data/documents.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { useContent } from '../i18n/content.js'
 
 const KEY = 'ec-admission-docs'
 
@@ -12,6 +13,8 @@ function load() {
 }
 
 export default function DocChecklist() {
+  const { t } = useLang()
+  const { documents } = useContent()
   const [done, setDone] = useState(load)
 
   // Сохраняем отметки при каждом изменении
@@ -24,9 +27,7 @@ export default function DocChecklist() {
 
   return (
     <div className="checklist">
-      <p className="checklist__count">
-        Готово: {done.length} из {documents.length}
-      </p>
+      <p className="checklist__count">{t('docs.progress', { done: done.length, total: documents.length })}</p>
       <ul className="checklist__list">
         {documents.map((d) => (
           <li key={d.id}>

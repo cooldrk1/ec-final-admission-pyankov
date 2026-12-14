@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { laptopPerk } from '../data/perks.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { useContent } from '../i18n/content.js'
 import './LaptopPromo.css'
 
 // Тяжёлая 3D-часть лежит в отдельном файле и загружается, только когда блок нужен
@@ -17,6 +18,8 @@ function hasWebGL() {
 }
 
 export default function LaptopPromo() {
+  const { t } = useLang()
+  const { laptopPerk } = useContent()
   const stageRef = useRef(null)
   const [canRender] = useState(hasWebGL)
   const [reduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -36,7 +39,7 @@ export default function LaptopPromo() {
   return (
     <section className="section laptop-promo">
       <div className="container laptop-promo__grid">
-        <div className="laptop-promo__stage" ref={stageRef} role="img" aria-label="Вращающийся 3D-ноутбук">
+        <div className="laptop-promo__stage" ref={stageRef} role="img" aria-label={t('laptop.alt')}>
           {canRender && (
             <Suspense fallback={null}>
               <Laptop3D spin={spin} />
@@ -46,7 +49,7 @@ export default function LaptopPromo() {
         <div className="laptop-promo__text">
           <h2>{laptopPerk.title}</h2>
           <p className="laptop-promo__note">{laptopPerk.note}</p>
-          <Link to="/apply" className="btn">Подать заявку</Link>
+          <Link to="/apply" className="btn">{t('action.apply')}</Link>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function split(ms) {
   const total = Math.max(0, Math.floor(ms / 1000))
@@ -12,6 +13,7 @@ function split(ms) {
 
 // props: target (ISO-строка), label (подпись)
 export default function Countdown({ target, label }) {
+  const { t } = useLang()
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -19,22 +21,22 @@ export default function Countdown({ target, label }) {
     return () => clearInterval(id)
   }, [])
 
-  const t = split(new Date(target).getTime() - now)
+  const left = split(new Date(target).getTime() - now)
   const cells = [
-    ['дней', t.days],
-    ['часов', t.hours],
-    ['минут', t.minutes],
-    ['секунд', t.seconds],
+    ['days', left.days],
+    ['hours', left.hours],
+    ['minutes', left.minutes],
+    ['seconds', left.seconds],
   ]
 
   return (
     <div className="countdown" role="timer" aria-label={label}>
       <p className="countdown__label">{label}</p>
       <div className="countdown__row">
-        {cells.map(([name, value]) => (
-          <div key={name} className="countdown__cell">
+        {cells.map(([id, value]) => (
+          <div key={id} className="countdown__cell">
             <span className="countdown__num">{String(value).padStart(2, '0')}</span>
-            <span className="countdown__name">{name}</span>
+            <span className="countdown__name">{t(`countdown.${id}`)}</span>
           </div>
         ))}
       </div>

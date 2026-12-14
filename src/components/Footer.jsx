@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom'
-import { contacts } from '../data/faq.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { useContent } from '../i18n/content.js'
 
 export default function Footer() {
+  const { t } = useLang()
+  const { contacts } = useContent()
+
   return (
     <footer className="footer">
       <div className="container footer__row">
         <div>
-          <p className="footer__title">Инженерный колледж</p>
+          <p className="footer__title">{t('footer.college')}</p>
           <p>{contacts.address}</p>
           {contacts.hours && <p>{contacts.hours}</p>}
         </div>
         <div>
-          <p className="footer__title">Связаться</p>
+          <p className="footer__title">{t('footer.contact')}</p>
           <p>
             <a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a>
           </p>
@@ -27,14 +31,12 @@ export default function Footer() {
           )}
         </div>
         <div>
-          <p className="footer__title">Страницы</p>
-          <p><Link to="/programs">Направления</Link></p>
-          <p><Link to="/apply">Подать заявку</Link></p>
+          <p className="footer__title">{t('footer.pages')}</p>
+          <p><Link to="/programs">{t('nav.programs')}</Link></p>
+          <p><Link to="/apply">{t('action.apply')}</Link></p>
         </div>
       </div>
-      <p className="container footer__note">
-        Учебный проект. Данные взяты с college.edu.kg, часть информации ещё уточняется (TODO).
-      </p>
+      <p className="container footer__note">{t('footer.note')}</p>
     </footer>
   )
 }
