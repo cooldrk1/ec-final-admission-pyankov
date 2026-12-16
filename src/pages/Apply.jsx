@@ -69,7 +69,7 @@ export default function Apply() {
       <section className="section">
         <div className="container notice">
           <h1>{t('apply.doneTitle')}</h1>
-          <p>{t('apply.doneText', { name: data.name.split(' ')[0], phone: data.phone })}</p>
+          <p>{t('apply.doneText', { name: data.name.split(' ')[0] })}</p>
           <Link to="/" className="btn">{t('action.toHome')}</Link>
         </div>
       </section>
@@ -133,6 +133,7 @@ export default function Apply() {
               <button className="btn" onClick={submit}>{t('apply.submit')}</button>
             )}
           </div>
+          <p className="form__note">{t('form.demo')}</p>
         </div>
       </section>
     </>

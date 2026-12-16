@@ -1,5 +1,5 @@
 import PageHead from '../components/PageHead.jsx'
-import { initialFee } from '../data/tuition.js'
+import { contract, initialSharePercent } from '../data/tuition.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { useContent } from '../i18n/content.js'
 import { formatPrice } from '../utils.js'
@@ -14,10 +14,13 @@ export default function Tuition() {
       <section className="section">
         <div className="container two-col">
           <div>
-            <h2 className="section__title">{t('tuition.fee')}</h2>
+            <h2 className="section__title">{t('tuition.contract')}</h2>
             <p className="bigprice">
-              {formatPrice(initialFee.amount, lang)} {initialFee.currency}
+              {t('tuition.contractPrice', { price: `${formatPrice(contract.from, lang)} ${contract.currency}` })}
             </p>
+            <p>{t('tuition.contractNote')}</p>
+            <h2 className="section__title" style={{ marginTop: '2rem' }}>{t('tuition.fee')}</h2>
+            <p className="bigprice">{initialSharePercent}%</p>
             <p>{t('tuition.feeNote')}</p>
           </div>
           <div>

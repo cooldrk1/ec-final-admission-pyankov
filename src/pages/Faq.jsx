@@ -55,6 +55,7 @@ export default function Faq() {
                 <FormField label={t('form.email')} name="email" type="email" value={data.email} onChange={onChange} error={errors.email && t(errors.email)} />
                 <FormField label={t('faq.question')} name="question" as="textarea" value={data.question} onChange={onChange} error={errors.question && t(errors.question)} />
                 <button type="submit" className="btn">{t('faq.send')}</button>
+                <p className="form__note">{t('form.demo')}</p>
               </form>
             )}
           </div>

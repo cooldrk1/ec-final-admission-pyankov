@@ -135,7 +135,7 @@ export default {
       question: 'Which recruitment ad is more convincing?',
       options: {
         a: '“The best college for your future!”',
-        b: '“Apply by July 15: 120 seats, an answer within 7 days”',
+        b: '“Apply by August 25: 75 seats, an answer within 7 days”',
         c: '“We are waiting for everyone who wants to study”',
       },
       explain: 'It has numbers and a deadline: it is clear what to do and by when. General words without facts are remembered less.',
@@ -145,13 +145,14 @@ export default {
   events: {
     1: { title: 'Application deadline', type: 'Admissions' },
     2: { title: 'Start of classes', type: 'Studies' },
+    3: { title: 'Applications open', type: 'Admissions' },
   },
 
   steps: [
     { title: 'Get to know us', text: 'Leave your contacts and tell us which program interests you.' },
     { title: 'Entrance exams', text: 'Math, English and an essay.' },
     { title: 'Documents', text: 'School certificate, passport, photos and medical forms.' },
-    { title: 'Enrollment', text: 'Contract, payment and the start of classes on September 1.' },
+    { title: 'Enrollment', text: 'Contract, payment and the start of classes on September 15.' },
   ],
 
   documents: {
@@ -174,9 +175,9 @@ export default {
     1: { question: 'How long is the program?', answer: 'Two years, in person, in Bishkek. Graduates receive a state-recognized diploma.' },
     2: { question: 'Which entrance exams are there?', answer: 'Math, English and an essay.' },
     3: { question: 'When will I get an answer after applying?', answer: 'The college announces its decision within 7 days.' },
-    4: { question: 'How much does it cost?', answer: 'The initial payment is $1,200. Ask the admissions office for the full cost by program. TODO: add the full cost.' },
+    4: { question: 'How much does it cost?', answer: 'The contract cost is individual and starts from $3,000 per year. The initial payment is 30% of the contract cost. Ask the admissions office for the exact amount.' },
     5: { question: 'Are there discounts?', answer: 'Yes: for olympiad winners, large families, applicants from the regions and for applying early. Ask the admissions office for the exact amounts.' },
-    6: { question: 'Is there a dormitory?', answer: 'TODO: confirm with the admissions office.' },
+    6: { question: 'Is there a dormitory?', answer: 'There is no information about a dormitory yet. Please ask the admissions office.' },
   },
 
   contacts: {
@@ -184,7 +185,7 @@ export default {
   },
 
   laptopPerk: {
-    title: 'Get a laptop when you enroll',
-    note: 'Ask the admissions office about the conditions.',
+    title: 'A laptop when you enroll',
+    note: 'A laptop is issued when the initial payment of 30% of the contract cost is made. There are other conditions too: ask the admissions office.',
   },
 }

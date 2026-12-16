@@ -1,6 +1,10 @@
-// Источник: college.edu.kg/admissions
-// TODO: уточнить у приёмной комиссии полную стоимость обучения и размеры скидок
-export const initialFee = { amount: 1200, currency: '$' }
+// Источник: ответы приёмной комиссии (декабрь 2026).
+// Стоимость контракта индивидуальна: сайт показывает только нижнюю границу за год.
+// TODO: уточнить у приёмной комиссии размеры скидок
+export const contract = { from: 3000, currency: '$' }
+
+// Первоначальный взнос: доля от стоимости контракта, в процентах
+export const initialSharePercent = 30
 
 export const discounts = [
   { id: 'olympiad', title: 'Олимпиадникам' },

@@ -89,9 +89,12 @@ export const ui = {
     'docs.progress': 'Готово: {done} из {total}',
 
     'tuition.title': 'Стоимость и скидки',
-    'tuition.lead': 'Первоначальный взнос и список скидок. Полную стоимость уточняйте в приёмной комиссии.',
+    'tuition.lead': 'Стоимость контракта, первоначальный взнос и список скидок.',
+    'tuition.contract': 'Стоимость контракта',
+    'tuition.contractPrice': 'от {price} в год',
+    'tuition.contractNote': 'Стоимость индивидуальна. Точную сумму уточняйте в приёмной комиссии.',
     'tuition.fee': 'Первоначальный взнос',
-    'tuition.feeNote': 'Оплата вносится после зачисления, при подписании договора.',
+    'tuition.feeNote': 'от стоимости контракта. Оплата вносится после зачисления, при подписании договора.',
     'tuition.discounts': 'Скидки',
     'tuition.discountsNote': 'Размер скидки уточняйте в приёмной комиссии.',
 
@@ -109,13 +112,14 @@ export const ui = {
     'faq.name': 'Имя',
     'faq.question': 'Вопрос',
     'faq.send': 'Отправить вопрос',
-    'faq.sent': 'Вопрос отправлен. Мы ответим на указанную почту.',
+    'faq.sent': 'Вопрос сохранён только в вашем браузере и никому не отправлен. Чтобы получить ответ, позвоните в приёмную комиссию.',
     'faq.errName': 'Введите имя.',
     'faq.errQuestion': 'Напишите ваш вопрос.',
 
     'form.email': 'Электронная почта',
     'form.errEmail': 'Введите электронную почту.',
     'form.errEmailFormat': 'Почта выглядит неверно. Пример: name@mail.com.',
+    'form.demo': 'Учебный проект: форма ничего не отправляет, данные остаются в вашем браузере.',
 
     'apply.title': 'Заявка на поступление',
     'apply.lead': 'Три шага. Данные можно исправить перед отправкой.',
@@ -134,8 +138,8 @@ export const ui = {
     'apply.errPhone': 'Введите номер телефона.',
     'apply.errPhoneFormat': 'Номер выглядит неверно. Пример: +996 555 123 456.',
     'apply.errProgram': 'Выберите направление.',
-    'apply.doneTitle': 'Заявка принята',
-    'apply.doneText': 'Спасибо, {name}. Приёмная комиссия свяжется с вами по номеру {phone}.',
+    'apply.doneTitle': 'Заявка сохранена',
+    'apply.doneText': 'Спасибо, {name}. Заявка сохранена только в вашем браузере и в колледж не отправлена. Чтобы подать её по-настоящему, позвоните в приёмную комиссию.',
 
     'notfound.title': 'Страница не найдена',
     'notfound.text': 'Такой страницы нет. Возможно, ссылка устарела или в адресе опечатка.',
@@ -143,7 +147,7 @@ export const ui = {
     'footer.college': 'Инженерный колледж',
     'footer.contact': 'Связаться',
     'footer.pages': 'Страницы',
-    'footer.note': 'Учебный проект. Данные взяты с college.edu.kg, часть информации ещё уточняется (TODO).',
+    'footer.note': 'Учебный проект, не официальный сайт колледжа. Данные взяты с college.edu.kg и от приёмной комиссии.',
   },
 
   ky: {
@@ -227,9 +231,12 @@ export const ui = {
     'docs.progress': 'Даяр: {done} / {total}',
 
     'tuition.title': 'Баасы жана арзандатуулар',
-    'tuition.lead': 'Баштапкы төлөм жана арзандатуулардын тизмеси. Толук баасын кабыл алуу комиссиясынан тактаңыз.',
+    'tuition.lead': 'Келишимдин баасы, баштапкы төлөм жана арзандатуулардын тизмеси.',
+    'tuition.contract': 'Келишимдин баасы',
+    'tuition.contractPrice': 'жылына {price} дан баштап',
+    'tuition.contractNote': 'Баасы жеке аныкталат. Так суммасын кабыл алуу комиссиясынан тактаңыз.',
     'tuition.fee': 'Баштапкы төлөм',
-    'tuition.feeNote': 'Төлөм окууга кабыл алынгандан кийин, келишимге кол койгондо төлөнөт.',
+    'tuition.feeNote': 'келишимдин баасынан. Төлөм окууга кабыл алынгандан кийин, келишимге кол койгондо төлөнөт.',
     'tuition.discounts': 'Арзандатуулар',
     'tuition.discountsNote': 'Арзандатуунун өлчөмүн кабыл алуу комиссиясынан тактаңыз.',
 
@@ -247,13 +254,14 @@ export const ui = {
     'faq.name': 'Аты',
     'faq.question': 'Суроо',
     'faq.send': 'Суроону жөнөтүү',
-    'faq.sent': 'Суроо жөнөтүлдү. Көрсөтүлгөн почтага жооп беребиз.',
+    'faq.sent': 'Суроо сиздин браузериңизде гана сакталды, эч кимге жөнөтүлгөн жок. Жооп алуу үчүн кабыл алуу комиссиясына чалыңыз.',
     'faq.errName': 'Атыңызды жазыңыз.',
     'faq.errQuestion': 'Сурооңузду жазыңыз.',
 
     'form.email': 'Электрондук почта',
     'form.errEmail': 'Электрондук почтаңызды жазыңыз.',
     'form.errEmailFormat': 'Почта туура эмес көрүнөт. Мисалы: name@mail.com.',
+    'form.demo': 'Окуу долбоору: форма эч нерсе жөнөтпөйт, маалыматтар сиздин браузериңизде гана калат.',
 
     'apply.title': 'Окууга кирүү үчүн арыз',
     'apply.lead': 'Үч кадам. Маалыматтарды жөнөтүүдөн мурун оңдосо болот.',
@@ -272,8 +280,8 @@ export const ui = {
     'apply.errPhone': 'Телефон номерин жазыңыз.',
     'apply.errPhoneFormat': 'Номер туура эмес көрүнөт. Мисалы: +996 555 123 456.',
     'apply.errProgram': 'Багытты тандаңыз.',
-    'apply.doneTitle': 'Арыз кабыл алынды',
-    'apply.doneText': 'Рахмат, {name}. Кабыл алуу комиссиясы сиз менен {phone} номери боюнча байланышат.',
+    'apply.doneTitle': 'Арыз сакталды',
+    'apply.doneText': 'Рахмат, {name}. Арыз сиздин браузериңизде гана сакталды, колледжге жөнөтүлгөн жок. Чындап тапшыруу үчүн кабыл алуу комиссиясына чалыңыз.',
 
     'notfound.title': 'Бет табылган жок',
     'notfound.text': 'Мындай бет жок. Шилтеме эскирген же даректе ката кетиши мүмкүн.',
@@ -281,7 +289,7 @@ export const ui = {
     'footer.college': 'Инженердик колледж',
     'footer.contact': 'Байланышуу',
     'footer.pages': 'Беттер',
-    'footer.note': 'Окуу долбоору. Маалыматтар college.edu.kg сайтынан алынган, айрым маалыматтар дагы тактоону талап кылат (TODO).',
+    'footer.note': 'Окуу долбоору, колледждин расмий сайты эмес. Маалыматтар college.edu.kg сайтынан жана кабыл алуу комиссиясынан алынган.',
   },
 
   en: {
@@ -365,9 +373,12 @@ export const ui = {
     'docs.progress': 'Done: {done} of {total}',
 
     'tuition.title': 'Tuition and discounts',
-    'tuition.lead': 'The initial payment and the list of discounts. Ask the admissions office for the full cost.',
+    'tuition.lead': 'The contract cost, the initial payment and the list of discounts.',
+    'tuition.contract': 'Contract cost',
+    'tuition.contractPrice': 'from {price} per year',
+    'tuition.contractNote': 'The cost is individual. Ask the admissions office for the exact amount.',
     'tuition.fee': 'Initial payment',
-    'tuition.feeNote': 'The payment is made after enrollment, when you sign the contract.',
+    'tuition.feeNote': 'of the contract cost. The payment is made after enrollment, when you sign the contract.',
     'tuition.discounts': 'Discounts',
     'tuition.discountsNote': 'Ask the admissions office for the exact amount.',
 
@@ -385,13 +396,14 @@ export const ui = {
     'faq.name': 'Name',
     'faq.question': 'Question',
     'faq.send': 'Send the question',
-    'faq.sent': 'Your question has been sent. We will reply to the email you gave.',
+    'faq.sent': 'Your question is saved only in your browser and has not been sent to anyone. To get an answer, call the admissions office.',
     'faq.errName': 'Enter your name.',
     'faq.errQuestion': 'Write your question.',
 
     'form.email': 'Email',
     'form.errEmail': 'Enter your email.',
     'form.errEmailFormat': 'The email looks wrong. Example: name@mail.com.',
+    'form.demo': 'A student project: this form sends nothing, your data stays in your browser.',
 
     'apply.title': 'Application',
     'apply.lead': 'Three steps. You can correct the details before sending.',
@@ -410,8 +422,8 @@ export const ui = {
     'apply.errPhone': 'Enter your phone number.',
     'apply.errPhoneFormat': 'The number looks wrong. Example: +996 555 123 456.',
     'apply.errProgram': 'Choose a program.',
-    'apply.doneTitle': 'Application received',
-    'apply.doneText': 'Thank you, {name}. The admissions office will contact you at {phone}.',
+    'apply.doneTitle': 'Application saved',
+    'apply.doneText': 'Thank you, {name}. Your application is saved only in your browser and has not been sent to the college. To apply for real, call the admissions office.',
 
     'notfound.title': 'Page not found',
     'notfound.text': 'There is no such page. The link may be outdated or the address may have a typo.',
@@ -419,6 +431,6 @@ export const ui = {
     'footer.college': 'Engineering College',
     'footer.contact': 'Contact us',
     'footer.pages': 'Pages',
-    'footer.note': 'A student project. Data is taken from college.edu.kg, some details are still being confirmed (TODO).',
+    'footer.note': 'A student project, not the official college website. Data comes from college.edu.kg and the admissions office.',
   },
 }
