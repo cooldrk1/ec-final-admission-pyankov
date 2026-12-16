@@ -61,4 +61,40 @@ npm run dev
 
 ## Скриншоты
 
-_Будут добавлены (компьютер + телефон)._
+Сняты с работающего сайта (`npm run dev`). Компьютер, ширина экрана 1280 px.
+
+**Главная: статус приёма и обратный отсчёт**
+
+![Главная](docs/screenshots/01-home-desktop.png)
+
+**Главная: цифры набора и карточки направлений (у каждого свой цвет)**
+
+![Направления](docs/screenshots/02-directions-desktop.png)
+
+**Главная: вращающийся 3D-ноутбук**
+
+![3D-ноутбук](docs/screenshots/03-laptop-desktop.png)
+
+**Страница направления (динамический маршрут `/programs/:id`)**
+
+![Страница направления](docs/screenshots/04-program-desktop.png)
+
+**Мини-задача на странице направления: верный ответ и объяснение**
+
+![Мини-задача](docs/screenshots/05-mini-task-desktop.png)
+
+**Учебный план в четыре колонки**
+
+![Учебный план](docs/screenshots/06-plan-desktop.png)
+
+**Форма заявки: проверка полей**
+
+![Форма заявки](docs/screenshots/07-apply-errors-desktop.png)
+
+**Кыргызский язык и тёмная тема, страница «Стоимость»**
+
+![Кыргызский язык и тёмная тема](docs/screenshots/10-tuition-ky-dark-desktop.png)
+
+Телефон, ширина 375 px:
+
+<img src="docs/screenshots/08-home-mobile.png" alt="Главная на телефоне" width="260"> <img src="docs/screenshots/09-menu-mobile.png" alt="Меню-бургер на телефоне" width="260">
