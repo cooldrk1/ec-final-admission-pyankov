@@ -2,7 +2,7 @@
 
 Тема: **9. Admission — поступление в колледж** (финальный проект, Web & Internet Technologies).
 
-Сайт: _будет добавлен после деплоя_ <!-- TODO: ссылка на Vercel/Netlify -->
+Сайт: https://ec-final-admission-pyankov.vercel.app
 
 ## Команда
 
